@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* clip em vez de hidden: hidden no html/body quebra o position: sticky
+   usado na secao da impressora */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  /* mesmos brilhos do site antigo: limao, roxo e ciano sobre quase preto */
+  background:
+    radial-gradient(circle at 16% 12%, rgba(184, 247, 90, 0.1), transparent 32%),
+    radial-gradient(circle at 82% 8%, rgba(143, 87, 255, 0.14), transparent 30%),
+    radial-gradient(circle at 50% 88%, rgba(0, 220, 255, 0.08), transparent 34%),
+    #0c0d10;
+  background-attachment: fixed;
+  color: #f3f5f8;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* granulado sutil por cima de tudo, como no site antigo */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@layer components {
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(184, 247, 90, 0.45);
+    border-radius: 999px;
+    padding: 0.32rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #d6ff97;
+    background: rgba(184, 247, 90, 0.1);
+  }
+
+  .btn-lime {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.85rem 1.6rem;
+    font-weight: 700;
+    color: #0d1109;
+    background: linear-gradient(100deg, #b8f75a, #d5ff88);
+    box-shadow: 0 10px 26px rgba(184, 247, 90, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-lime:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(184, 247, 90, 0.38);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 0.85rem 1.6rem;
+    font-weight: 700;
+    color: #f2f5fb;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .panel {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.1rem;
+    background: linear-gradient(160deg, rgba(26, 29, 37, 0.92), rgba(17, 19, 26, 0.92));
+    box-shadow: 0 24px 45px rgba(0, 0, 0, 0.45);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(100deg, #b8f75a, #d5ff88 55%, #00dcff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}

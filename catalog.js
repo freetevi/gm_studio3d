@@ -29,12 +29,19 @@ function renderItems(items) {
     figure.className = "catalog-item";
     const y = Number(item.positionY ?? 20);
     const zoom = Number(item.zoomPct ?? 100);
-    figure.innerHTML = `
-      <img src="${item.image}" alt="${item.label}" loading="lazy" style="object-position:center ${y}%; transform:scale(${zoom / 100});" />
-      <figcaption>${item.label}</figcaption>
-    `;
+    // montado por API do DOM, nao por innerHTML: titulo e URL vem do banco
+    // e nao podem virar HTML executavel
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.label || "";
+    img.loading = "lazy";
+    img.style.objectPosition = `center ${y}%`;
+    img.style.transform = `scale(${zoom / 100})`;
 
-    const img = figure.querySelector("img");
+    const caption = document.createElement("figcaption");
+    caption.textContent = item.label || "";
+
+    figure.append(img, caption);
     img.addEventListener("load", () => {
       const ratio = img.naturalWidth / Math.max(1, img.naturalHeight);
       if (ratio < 0.78 || ratio > 1.9) {

@@ -7,9 +7,19 @@ const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
 const DATA_FILE = path.join(ROOT, "data", "catalog.json");
 
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "gmadmin";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "gmstudio";
-const SESSION_SECRET = process.env.SESSION_SECRET || "A9x!vP2#kLm8$QwR7zT1nY4@cD5fG";
+// Sem credenciais no codigo: este arquivo e publico no GitHub.
+// Defina as variaveis de ambiente antes de subir o servidor, por exemplo:
+//   ADMIN_USERNAME=... ADMIN_PASSWORD=... SESSION_SECRET=... node server.js
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const SESSION_SECRET = process.env.SESSION_SECRET;
+
+if (!ADMIN_USERNAME || !ADMIN_PASSWORD || !SESSION_SECRET) {
+  console.error(
+    "Faltam ADMIN_USERNAME, ADMIN_PASSWORD e SESSION_SECRET nas variaveis de ambiente."
+  );
+  process.exit(1);
+}
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
