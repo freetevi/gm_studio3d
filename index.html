@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,13,16,.82);backdrop-f
 
 /* catalog */
 section{padding:4.5rem 0}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:2rem}
+.head{display:flex;flex-direction:column;gap:1.2rem;margin-bottom:2rem}
 .head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-top:.8rem}
 .tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .chip{background:var(--bg2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:.5rem 1rem;font:500 .9rem "Space Grotesk",system-ui,sans-serif;cursor:pointer}
@@ -80,6 +80,11 @@ section{padding:4.5rem 0}
 .price.consulta{font-size:1rem;color:var(--muted)}
 .card .btn{margin-top:auto;width:100%;padding:.7rem 1rem}
 .empty{color:var(--muted);text-align:center;padding:3rem 0;display:none}
+.count{color:var(--muted);font-size:.9rem;margin:-.8rem 0 1rem}
+.more-wrap{text-align:center;margin-top:2rem}
+.tools{max-width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{white-space:nowrap}
 
 /* how */
 .how{background:var(--bg2);border-block:1px solid var(--line)}
@@ -119,6 +124,10 @@ footer a:hover{color:var(--lime)}
   .steps{grid-template-columns:1fr}
   .custom{padding:2rem 1.4rem}
   .search{width:100%}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -4vw;padding:0 4vw .3rem;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .tools{display:block}
+  .tools .search{margin-top:.8rem}
   .grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
   .card .body{padding:.8rem}
   .card h3{font-size:.9rem}
@@ -147,7 +156,7 @@ footer a:hover{color:var(--lime)}
       <div>
         <span class="tag">Estúdio de impressão 3D</span>
         <h1>Figures que saem da tela<br><span class="grad">direto para a sua estante.</span></h1>
-        <p>Action figures impressas em 3D com acabamento de colecionador. Escolha o seu personagem, clique em comprar e finalize a compra com a gente pelo WhatsApp.</p>
+        <p>Mais de 260 action figures impressas em 3D: desenhos, super-heróis, games, anime e edições de Natal. Escolha o seu personagem, clique em comprar e finalize a compra com a gente pelo WhatsApp.</p>
         <div class="cta">
           <a href="#catalogo" class="btn btn-wa">Ver catálogo</a>
           <a href="#encomenda" class="btn btn-ghost">Quero algo personalizado</a>
@@ -173,14 +182,22 @@ footer a:hover{color:var(--lime)}
           <h2>Escolha a sua <span class="grad">próxima peça</span></h2>
         </div>
         <div class="tools">
-          <button class="chip on" data-cat="todos">Todos</button>
+          <div class="chips"><button class="chip on" data-cat="todos">Todos</button>
+          <button class="chip" data-cat="natal">Natal</button>
+          <button class="chip" data-cat="desenhos">Desenhos</button>
+          <button class="chip" data-cat="herois">Super-heróis</button>
+          <button class="chip" data-cat="games">Games</button>
+          <button class="chip" data-cat="anime">Anime</button>
           <button class="chip" data-cat="one-piece">One Piece</button>
-          <button class="chip" data-cat="anime">Outros animes</button>
-          <button class="chip" data-cat="decoracao">Decoração e utilidades</button>
+          <button class="chip" data-cat="filmes">Filmes e séries</button>
+          <button class="chip" data-cat="halloween">Halloween</button>
+          <button class="chip" data-cat="decoracao">Decoração</button></div>
           <input class="search" type="search" placeholder="Buscar personagem..." aria-label="Buscar produto">
         </div>
       </div>
+      <p class="count" id="count"></p>
       <div class="grid" id="grid"></div>
+      <div class="more-wrap"><button class="btn btn-ghost" id="more">Ver mais produtos</button></div>
       <p class="empty" id="empty">Nenhum produto encontrado. Não achou o que queria? <a class="grad js-wa" data-msg="Olá! Procurei no site e não achei o que queria. Vocês fazem sob encomenda?" target="_blank" rel="noopener">Fale com a gente</a>.</p>
     </div>
   </section>
@@ -241,7 +258,7 @@ footer a:hover{color:var(--lime)}
 
 <script src="produtos.js"></script>
 <script>
-const CATS = { "one-piece": "One Piece", "anime": "Anime", "decoracao": "Decoração" };
+const CATS = { "one-piece": "One Piece", "anime": "Anime", "decoracao": "Decoração", "desenhos": "Desenhos", "herois": "Heróis", "games": "Games", "filmes": "Filmes", "natal": "Natal", "halloween": "Halloween" };
 const waLink = msg => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
 const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const msgCompra = p => "Olá! Vim pelo site da GM Figures e quero comprar: *" + p.nome + "*" +
@@ -267,21 +284,28 @@ grid.innerHTML = PRODUTOS.map((p, i) => `
     </div>
   </article>`).join("");
 
-let cat = "todos", q = "";
-const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+let cat = "todos", q = "", limite = 24;
+const POR_VEZ = 24;
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 function filtrar() {
-  let n = 0;
+  let n = 0, mostrados = 0;
   grid.querySelectorAll(".card").forEach(c => {
     const ok = (cat === "todos" || c.dataset.cat === cat) && norm(c.dataset.nome).includes(norm(q));
-    c.style.display = ok ? "" : "none"; if (ok) n++;
+    if (ok) n++;
+    const ver = ok && n <= limite;
+    c.style.display = ver ? "" : "none"; if (ver) mostrados++;
   });
   document.getElementById("empty").style.display = n ? "none" : "block";
+  document.getElementById("count").textContent = n ? `Mostrando ${mostrados} de ${n} produtos` : "";
+  document.getElementById("more").style.display = n > limite ? "" : "none";
 }
+document.getElementById("more").onclick = () => { limite += POR_VEZ; filtrar(); };
 document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
   document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
-  b.classList.add("on"); cat = b.dataset.cat; filtrar();
+  b.classList.add("on"); cat = b.dataset.cat; limite = POR_VEZ; filtrar();
 });
-document.querySelector(".search").oninput = e => { q = e.target.value; filtrar(); };
+document.querySelector(".search").oninput = e => { q = e.target.value; limite = POR_VEZ; filtrar(); };
+filtrar();
 
 const lb = document.getElementById("lb");
 grid.addEventListener("click", e => {
