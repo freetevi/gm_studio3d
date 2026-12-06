@@ -15,7 +15,7 @@
    ========================================================= */
 
 const WHATSAPP = "5581993408356";
-const INSTAGRAM = "https://www.instagram.com/gm_studio.3d";
+const INSTAGRAM = "https://www.instagram.com/gmfiguress/";
 
 const PRODUTOS = [
 
