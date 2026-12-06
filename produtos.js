@@ -7,6 +7,8 @@
    categoria:  "one-piece", "anime", "desenhos", "herois", "games",
                "filmes", "natal", "halloween" ou "decoracao"
    foto:       arquivo dentro da pasta img/
+   inteira:    true  -> mostra a foto inteira no cartão, sem cortar
+               (use em fotos deitadas/horizontais)
    Para tirar um produto do site, apague a linha dele.
    Para adicionar, copie uma linha, troque os dados e
    coloque a foto nova na pasta img/.
@@ -285,4 +287,13 @@ const PRODUTOS = [
   { nome: "Lanterna Verde", preco: null, categoria: "herois", foto: "img/ml-223-lanterna-verde.jpg" },
   { nome: "Superman", preco: null, categoria: "herois", foto: "img/ml-224-superman.jpg" },
   { nome: "Batman (Capa ao Vento)", preco: null, categoria: "herois", foto: "img/ml-225-batman-capa-ao-vento.jpg" },
+  { nome: "Uchiha Sasuke", preco: null, categoria: "anime", foto: "img/ml-226-uchiha-sasuke.jpg" },
+  { nome: "Uzumaki Naruto", preco: null, categoria: "anime", foto: "img/ml-227-uzumaki-naruto.jpg", inteira: true },
+
+  /* ---- Tartarugas Ninja (bnl3d) ---- */
+  { nome: "Leonardo – Tartarugas Ninja", preco: null, categoria: "desenhos", foto: "img/tmnt-01-leonardo.jpg" },
+  { nome: "Donatello – Tartarugas Ninja", preco: null, categoria: "desenhos", foto: "img/tmnt-02-donatello.jpg", inteira: true },
+  { nome: "Michelangelo – Tartarugas Ninja", preco: null, categoria: "desenhos", foto: "img/tmnt-03-michelangelo.jpg" },
+  { nome: "Raphael – Tartarugas Ninja", preco: null, categoria: "desenhos", foto: "img/tmnt-04-raphael.jpg" },
+  { nome: "Mestre Splinter – Tartarugas Ninja", preco: null, categoria: "desenhos", foto: "img/tmnt-05-splinter.jpg", inteira: true },
 ];
